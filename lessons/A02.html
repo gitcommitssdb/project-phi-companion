@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Counting flux in 3D · Project Φ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fffcf5;color:#180d34;font:18px/1.5 Georgia,serif}main{width:min(1080px,92%);margin:24px auto 48px}
+h1,button,label,output,small,a,h2,.caption,summary{font-family:"Avenir Next",Arial,sans-serif}h1{font-size:clamp(32px,5vw,52px);line-height:1.08;letter-spacing:-.04em;margin:10px 0 14px}h2{font-size:22px}p{max-width:68ch}small{display:block;color:#5031da;font-weight:700;letter-spacing:.1em;text-transform:uppercase}button,a{font-weight:650;color:#5031da}button{font-size:16px;background:white;cursor:pointer;padding:.6em .8em;border:1px solid #9186b8;border-radius:5px;margin:0 .3em .4em 0}button[aria-pressed=true]{background:#5031da;color:#fff}
+.room{display:grid;grid-template-columns:1.65fr 1fr;gap:26px;margin:16px 0;align-items:center}canvas{width:100%;display:block;touch-action:none;cursor:grab;background:#140b2d}
+label{font-size:16px;font-weight:600;display:block;margin:10px 0}input{width:100%;accent-color:#5031da}output{float:right;color:#5031da}strong{color:#5031da}.caption{font-size:15px}.key{padding:10px 18px;background:#f2efff}summary{cursor:pointer;color:#5031da;font-weight:650}details{padding:15px 0}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #bf265d;outline-offset:3px}@media(max-width:760px){.room{grid-template-columns:1fr;gap:4px}}
+</style>
+<main><img width="124" src="../Deb_Labs_Ink.svg" alt="Deb Labs"><small>Project Φ &nbsp; / &nbsp; A02 &nbsp; · &nbsp; 3D lab</small>
+<h1>Where do the lines go?</h1>
+<p>Place a positive charge inside a transparent cube. Slide it towards one face, staying inside. What happens to the <b>total outward flux</b> through all six faces?</p>
+<div id="choices"><button>It increases</button><button>It stays constant</button><button>It decreases</button></div>
+<div id="work" hidden>
+<div class="room"><div><canvas width="1200" height="970" aria-label="A point charge and field rays crossing a cube. Use the controls to move the charge and rotate the view."></canvas>
+<p class="caption">Drag to rotate. Lime dots mark exits and pink rings mark entries. The violet lines sample equally weighted directions from the charge.</p></div>
+<div><label>Charge position x/a <output id="xout"></output><input type="range" id="x" min="-1.8" max="1.8" step=".05" value="0"></label>
+<label>Turn <output id="yawout"></output><input type="range" id="yaw" min="-180" max="180" value="-28"></label>
+<label>Tilt <output id="tiltout"></output><input type="range" id="tilt" min="-85" max="85" value="21"></label>
+<div><button id="front">Face on</button><button id="outside">Move outside</button><button id="reset">Reset</button></div>
+<div class="key"><small>128 sample rays</small><div role="status" aria-live="polite" id="result"></div></div>
+<p class="caption">The cube extends from −a to +a on each axis. The charge moves along x. Positions exactly on a face are excluded.</p></div></div>
+<details><summary>Explain the count</summary><p>Inside, every ray leaves once. The nearer face receives more rays as the charge approaches, but the total stays fixed. Outside, each ray that enters leaves again. Its two crossings cancel, even though the field at each crossing can be large.</p><p>Each sample represents approximately the same solid angle. The net flux for this positive point charge is exactly q/ε₀ inside and zero outside. The camera changes the projection alone.</p></details>
+</div><p><a href="../Start_Here.html#A02">Back to the lesson</a></p></main>
+<script>
+const el=id=>document.getElementById(id),cv=document.querySelector('canvas'),c=cv.getContext('2d'),pi=Math.PI,sin=Math.sin,cos=Math.cos
+const rays=Array.from({length:128},(_,i)=>{let z=1-2*(i+.5)/128,r=Math.sqrt(1-z*z),p=i*pi*(3-Math.sqrt(5));return [r*cos(p),r*sin(p),z]})
+let prev=0
+function draw(){
+ let x=+el('x').value
+ if(Math.abs(x)===1){x+=x>prev?.05:-.05;el('x').value=x}
+ prev=x
+ let t=+el('yaw').value*pi/180,p=+el('tilt').value*pi/180
+ const project=([x,y,z])=>{let u=x*cos(t)+z*sin(t),v=z*cos(t)-x*sin(t);return [600+252*u,485-252*(y*cos(p)-v*sin(p)),v*cos(p)+y*sin(p)]}
+ function line(a,b,color,w){c.beginPath();c.moveTo(...project(a).slice(0,2));c.lineTo(...project(b).slice(0,2));c.lineWidth=w;c.strokeStyle=color;c.stroke()}
+ function dot(q,r,color,ring=false){let [a,b]=project(q);c.beginPath();c.arc(a,b,r,0,2*pi);c.fillStyle=ring?'#140b2d':color;c.fill();if(ring){c.strokeStyle=color;c.lineWidth=3;c.stroke()}}
+ c.fillStyle='#140b2d';c.fillRect(0,0,1200,970)
+ for(let i=0;i<3;i++)for(let a of [-1,1])for(let b of [-1,1]){let from=[a,b],to=[a,b];from.splice(i,0,-1);to.splice(i,0,1);line(from,to,'#b8affc',3)}
+ let src=[x,0,0],cross=[],enter=0,leave=0,near=0
+ for(const d of rays){
+  let lo=-Infinity,hi=Infinity
+  for(let i=0;i<3;i++){
+   if(Math.abs(d[i])<1e-10){if(Math.abs(src[i])>1)hi=-Infinity;continue}
+   let a=(-1-src[i])/d[i],b=(1-src[i])/d[i];lo=Math.max(lo,Math.min(a,b));hi=Math.min(hi,Math.max(a,b))
+  }
+  let at=t=>src.map((u,i)=>u+t*d[i])
+  if(hi<=Math.max(0,lo))continue
+  if(lo>0){enter++;cross.push([at(lo),true])}
+  leave++;if(Math.abs(at(hi)[0]-1)<1e-6)near++
+  cross.push([at(hi),false]);line(src,at(hi),'#a595ff8c',1.8)
+ }
+ cross.sort((a,b)=>project(a[0])[2]-project(b[0])[2]).forEach(([q,e])=>dot(q,e?9:6,e?'#ff86b4':'#cdfb62',e))
+ dot(src,21,'#ffe288');let [a,b]=project(src);c.font='bold 32px Arial';c.textAlign='center';c.fillStyle='#140b2d';c.fillText('+',a,b+11)
+ el('xout').textContent=x.toFixed(2);for(let k of ['yaw','tilt'])el(k+'out').textContent=el(k).value+'°'
+ el('result').innerHTML=leave+' out − '+enter+' in = <strong>'+ (leave-enter) +'</strong><br>Net flux <strong>'+(leave===enter?'0':'q / ε₀')+'</strong><br>Exits on the +x face &nbsp;'+near
+}
+for(let b of el('choices').children)b.onclick=()=>{for(let a of el('choices').children)a.setAttribute('aria-pressed',a===b);el('work').hidden=false;draw()}
+for(let i of document.querySelectorAll('input'))i.oninput=draw
+el('front').onclick=()=>{el('yaw').value=el('tilt').value=0;draw()}
+el('outside').onclick=()=>{el('x').value=1.35;draw()}
+el('reset').onclick=()=>{for(let i of document.querySelectorAll('input'))i.value=i.defaultValue;draw()}
+let drag
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,+el('yaw').value,+el('tilt').value]}
+cv.onpointermove=e=>{if(!drag)return;el('yaw').value=((drag[2]+(e.clientX-drag[0])*.55+900)%360)-180;el('tilt').value=drag[3]+(e.clientY-drag[1])*.45;draw()}
+cv.onlostpointercapture=cv.onpointercancel=cv.onpointerup=()=>drag=null
+</script></html>

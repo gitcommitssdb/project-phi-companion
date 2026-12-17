@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project Φ · Deb Labs</title><link rel="stylesheet" href="lab.css"></head>
+<body>
+<header><img src="Deb_Labs_Ink.svg" alt="Deb Labs"><span>Project Φ</span><nav aria-label="Choose a lab"><a href="#turn">Turn Lab</a><a href="#helix">Helix Lab</a></nav></header>
+<main>
+<div class="intro"><div id="kicker" class="cap"></div><h1 id="title"></h1><p id="lead"></p></div>
+<div id="question"><fieldset><legend id="predict"></legend><div id="options"></div></fieldset><p role="status" id="feedback"></p></div>
+<div class="workspace">
+<div class="left">
+<div class="stage">
+<div class="strip"><span id="viewname"></span><span id="time"></span></div>
+<svg id="scene" viewBox="0 0 660 370" role="img" aria-label="Experiment"></svg>
+<div id="caption"></div>
+</div>
+<div class="actions">
+<button id="play" class="primary">Play</button><button id="step">Step</button><button id="reset">Reset</button>
+<label for="rate">Playback</label><select id="rate"><option value=".25">¼ speed</option><option value=".5">½ speed</option><option value="1" selected>Normal</option></select>
+</div>
+<div id="results" hidden>
+<h2>Read the motion</h2>
+<div id="values"></div>
+<p id="explain"></p>
+</div>
+</div>
+<aside>
+<div class="cap">Experiment</div>
+<div id="settings"></div>
+<div id="camera" hidden>
+<h2>View the track</h2>
+<div class="row"><button id="end">End</button><button id="orbit">Oblique</button><button id="side">Side</button></div>
+<div id="angles"></div>
+<p class="hint">Drag the track or use the camera sliders. The origin stays fixed when charge reverses. The scale adjusts to fit each view.</p>
+</div>
+</aside>
+</div>
+<section id="reading" hidden><h2>Measurements</h2><div id="samples"></div></section>
+<section class="paper"><h2>Try it on paper</h2><p id="paper"></p></section>
+<footer><span>Saptarshi Deb &nbsp; · &nbsp; Physics from First Principles</span><span>Offline &nbsp; · &nbsp; Reset clears this experiment</span></footer>
+<p><a id="home" href="../Start_Here.html#C01">Back to the lesson</a></p></main>
+<script src="model.js"></script><script src="lab.js"></script></body></html>
+<script>
+function homeLink(){document.getElementById('home').href='../Start_Here.html#'+(location.hash==='#helix'?'H01':'C01')}
+addEventListener('hashchange',homeLink);homeLink()</script>

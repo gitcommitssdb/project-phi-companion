@@ -1,0 +1,30 @@
+*{box-sizing:border-box}body{margin:0;color:#180d34;background:#fffcf5;font:16px/1.48 'Avenir Next','Segoe UI',sans-serif;--ink:#180d34;--a:#5031da;--l:#cdfb62;--line:#ccc5df}
+header,main{width:min(1140px,92%);margin:auto}
+header,nav,.actions,.row,.strip,footer,.range label{display:flex;align-items:center}
+header{gap:22px;padding:18px 0;border-bottom:1px solid var(--line);font-weight:700}header img{width:136px}nav{margin-left:auto;gap:24px}
+nav a{color:var(--ink);padding:8px 0;text-decoration:none;border-bottom:3px solid transparent}
+nav a[aria-current=page]{color:var(--a);border-color:var(--a)}
+.intro{margin:32px 0 24px}h1,h2,p{margin:0}h1{font-weight:800;letter-spacing:-.045em;line-height:1.08;font-size:clamp(34px,4.6vw,56px);margin:7px 0 10px}em{color:var(--a);font:italic 1.08em 'Bodoni 72',Georgia,serif}
+.cap,.strip,footer{font-size:12px;letter-spacing:1.45px;text-transform:uppercase;font-weight:700;color:var(--a)}
+.intro p,.paper p,#explain{font:19px/1.45 Georgia,serif;max-width:770px}
+#question{margin:0 0 22px;background:#ede9ff;padding:16px 24px}
+fieldset{border:none;padding:0;margin:0;min-width:0}legend{padding:0;font-weight:650;margin-bottom:9px}#options,.row{display:flex;gap:8px;flex-wrap:wrap}#feedback:not(:empty){margin-top:10px;font-weight:600}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,30%);gap:36px;align-items:start}
+.left{min-width:0}.stage{background:#140b2d;color:white;border-radius:6px;overflow:hidden}
+.strip{padding:18px 22px 0;justify-content:space-between;color:var(--l);gap:10px;letter-spacing:1px}
+#scene{width:100%;display:block;touch-action:pan-y}#scene.helix{touch-action:none;cursor:grab}#scene text{font:600 15px 'Avenir Next',sans-serif}
+#caption{font-size:14px;color:#e5defc;min-height:56px;padding:5px 22px 16px}
+.actions{gap:8px;padding:15px 0;flex-wrap:wrap}.actions label{margin-left:auto;font-size:14px}
+button,select{font:600 15px 'Avenir Next',sans-serif;background:white;color:var(--ink);border:1px solid var(--line);padding:9px 15px;border-radius:5px;min-height:42px;cursor:pointer}
+button:hover,select:hover{border-color:var(--a)}button.primary,button[aria-pressed=true]{background:var(--a);color:white;border-color:var(--a)}
+button:disabled,select:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #c42564;outline-offset:3px}
+.range{margin:15px 0}.range label{font-weight:600;justify-content:space-between;gap:7px}.range output{color:var(--a);font-variant-numeric:tabular-nums}input[type=range]{width:100%;height:22px;margin:3px 0 0;accent-color:var(--a)}
+h2{font-size:21px;letter-spacing:-.45px;margin:0 0 12px}#camera,#results,section,footer{margin:24px 0;border-top:1px solid var(--line);padding:20px 0 0}.hint{font-size:14px;color:#5c526f;margin-top:8px}
+#settings select{display:block;width:100%;margin:6px 0 10px}#values{display:flex;gap:12px 22px;flex-wrap:wrap;margin-bottom:14px}
+#values b{display:block;font-size:20px;color:var(--a)}#values span{font-size:14px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:right}td,th{padding:8px;border-bottom:1px solid #ddd6ed}th{color:var(--a)}
+footer{justify-content:space-between;color:#625778;font-size:11px;flex-wrap:wrap;gap:10px;letter-spacing:.6px}
+@media(max-width:820px){.workspace{display:flex;flex-direction:column;gap:14px;align-items:stretch}header{gap:12px;flex-wrap:wrap}header img{width:112px}nav{gap:15px}.strip{font-size:10px;padding:14px 12px 0}#caption{font-size:13px;padding:8px 12px 12px}#scene text{font-size:19px}.intro{margin:22px 0 18px}#question{padding:14px}button,select{padding:8px 11px}.actions label{margin-left:0}.intro p,.paper p,#explain{font-size:17px}table{font-size:13px}td,th{padding:5px 3px}#settings button{margin:3px 0}#results{margin:10px 0}}
+@media(max-width:480px){nav{width:100%;margin:0;justify-content:space-around}header{padding-bottom:0}#scene{height:auto}.actions{gap:7px}.actions label{position:absolute;clip-path:inset(50%)}.actions select{margin-left:auto;width:87px;padding:4px}.strip{letter-spacing:.1px}button,select{font-size:14px}#scene text{font-size:20px}}
+#time{text-transform:none}.strip{font-variant-numeric:tabular-nums}
